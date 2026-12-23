@@ -1,0 +1,15 @@
+name: Validate Special Edition
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    uses: Engineering-The-Daily-Tar-Heel/dth-workflows/.github/workflows/validate.yml@v1.2.0

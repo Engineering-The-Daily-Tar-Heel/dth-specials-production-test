@@ -1,0 +1,23 @@
+name: Deploy Special Edition
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: specials-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: ${{ vars.SPECIAL_SLUG != '' && vars.SPECIALS_BUCKET != '' && vars.AWS_DEPLOY_ROLE_ARN != '' }}
+    uses: Engineering-The-Daily-Tar-Heel/dth-workflows/.github/workflows/deploy.yml@v1.1.0
+    with:
+      slug: ${{ vars.SPECIAL_SLUG }}
+      bucket: ${{ vars.SPECIALS_BUCKET }}
+      role-arn: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
