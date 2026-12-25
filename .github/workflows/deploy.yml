@@ -16,7 +16,7 @@ concurrency:
 jobs:
   deploy:
     if: ${{ vars.SPECIAL_SLUG != '' && vars.SPECIALS_BUCKET != '' && vars.AWS_DEPLOY_ROLE_ARN != '' }}
-    uses: Engineering-The-Daily-Tar-Heel/dth-workflows/.github/workflows/deploy.yml@v1.1.0
+    uses: Engineering-The-Daily-Tar-Heel/dth-workflows/.github/workflows/deploy.yml@v1.3.0
     with:
       slug: ${{ vars.SPECIAL_SLUG }}
       bucket: ${{ vars.SPECIALS_BUCKET }}
